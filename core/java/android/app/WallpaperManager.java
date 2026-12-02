@@ -1646,6 +1646,10 @@ public class WallpaperManager {
     public List<Rect> getBitmapCrops(@NonNull List<Point> displaySizes,
             @SetWallpaperFlags int which, boolean originalBitmap) {
         checkExactlyOneWallpaperFlagSet(which);
+        if (sGlobals.mService == null) {
+            Log.w(TAG, "WallpaperService not running");
+            return List.of();
+        }
         try {
             List<Rect> result = sGlobals.mService.getBitmapCrops(
                     displaySizes, which, originalBitmap, mContext.getUserId());
@@ -1695,6 +1699,10 @@ public class WallpaperManager {
     @NonNull
     public SparseArray<Rect> getBitmapCrops(@SetWallpaperFlags int which) {
         checkExactlyOneWallpaperFlagSet(which);
+        if (sGlobals.mService == null) {
+            Log.w(TAG, "WallpaperService not running");
+            return new SparseArray<>();
+        }
         try {
             Bundle bundle = sGlobals.mService.getCurrentBitmapCrops(which, mContext.getUserId());
             SparseArray<Rect> result = new SparseArray<>();
@@ -1726,6 +1734,10 @@ public class WallpaperManager {
     @NonNull
     public List<Rect> getBitmapCrops(@NonNull Point bitmapSize, @NonNull List<Point> displaySizes,
             @Nullable Map<Point, Rect> cropHints) {
+        if (sGlobals.mService == null) {
+            Log.w(TAG, "WallpaperService not running");
+            return List.of();
+        }
         try {
             if (cropHints == null) cropHints = Map.of();
             Set<Map.Entry<Point, Rect>> entries = cropHints.entrySet();
