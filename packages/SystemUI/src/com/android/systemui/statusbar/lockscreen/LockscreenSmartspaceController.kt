@@ -531,7 +531,8 @@ constructor(
 
     private fun updateTextColorFromWallpaper() {
         val wallpaperManager = WallpaperManager.getInstance(context)
-        if (!regionSamplingEnabled || wallpaperManager.lockScreenWallpaperExists() ||
+        if (!regionSamplingEnabled || !wallpaperManager.isWallpaperSupported() ||
+            wallpaperManager.lockScreenWallpaperExists() ||
             regionSamplers.isEmpty()) {
             val wallpaperTextColor =
                     Utils.getColorAttrDefaultColor(context, R.attr.wallpaperTextColor)

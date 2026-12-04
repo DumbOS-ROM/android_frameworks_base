@@ -1357,6 +1357,9 @@ public class WallpaperManager {
      */
     public void addOnColorsChangedListener(@NonNull LocalWallpaperColorConsumer callback,
             List<RectF> regions) throws IllegalArgumentException {
+        if (sGlobals == null || !isWallpaperSupported()) {
+            return;
+        }
         for (RectF region : regions) {
             if (!LOCAL_COLOR_BOUNDS.contains(region)) {
                 throw new IllegalArgumentException("Regions must be within bounds "
@@ -1371,6 +1374,9 @@ public class WallpaperManager {
      * @hide
      */
     public void removeOnColorsChangedListener(@NonNull LocalWallpaperColorConsumer callback) {
+        if (sGlobals == null || !isWallpaperSupported()) {
+            return;
+        }
         sGlobals.removeOnColorsChangedListener(callback, FLAG_SYSTEM, mContext.getUserId(),
                 mContext.getDisplayId());
     }
@@ -2142,6 +2148,9 @@ public class WallpaperManager {
     @SystemApi
     @RequiresPermission(android.Manifest.permission.SET_WALLPAPER_DIM_AMOUNT)
     public void setWallpaperDimAmount(@FloatRange (from = 0f, to = 1f) float dimAmount) {
+        if (sGlobals == null || !isWallpaperSupported()) {
+            return;
+        }
         if (sGlobals.mService == null) {
             Log.w(TAG, "WallpaperService not running");
             throw new RuntimeException(new DeadSystemException());
@@ -2162,6 +2171,9 @@ public class WallpaperManager {
     @SystemApi
     @RequiresPermission(android.Manifest.permission.SET_WALLPAPER_DIM_AMOUNT)
     public float getWallpaperDimAmount() {
+        if (sGlobals == null || !isWallpaperSupported()) {
+            return 0f;
+        }
         if (sGlobals.mService == null) {
             Log.w(TAG, "WallpaperService not running");
             throw new RuntimeException(new DeadSystemException());
@@ -2179,6 +2191,9 @@ public class WallpaperManager {
      * @hide
      */
     public boolean lockScreenWallpaperExists() {
+        if (sGlobals == null || !isWallpaperSupported()) {
+            return false;
+        }
         if (sGlobals.mService == null) {
             Log.w(TAG, "WallpaperService not running");
             throw new RuntimeException(new DeadSystemException());
